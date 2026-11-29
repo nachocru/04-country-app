@@ -6,4 +6,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   templateUrl: './by-capital-page.html',
   changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class ByCapitalPage {}
+export class ByCapitalPage {
+
+  onSearch(value: string) {
+    console.log(value)
+  }
+}

@@ -1,0 +1,25 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
+
+const API_URL = 'https://api.restcountries.com/countries/v5'
+
+
+@Service()
+export class CountryService {
+
+  private http = inject(HttpClient);
+  private apiKey = 'rc_live_20fa4860cc3048908152ebe327be0e44';
+
+  searchByCapital( query: string ) {
+    query = query.toLocaleLowerCase();
+
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${this.apiKey}`
+    });
+
+    return this.http.get(
+      `${API_URL}/capitals/${query}`,
+      { headers }
+    );
+  }
+}

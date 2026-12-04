@@ -33,8 +33,8 @@ export class ByCapitalPage {
       },
       error: (error) => {
         this.isLoading.set(false);
-        this.isError.set('Error al buscar países');
-        console.error(error);
+        this.countries.set([]);
+        this.isError.set(error);
       }
     });
 

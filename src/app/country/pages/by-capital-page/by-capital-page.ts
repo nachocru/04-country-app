@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { SearchInput } from '../../components/search-input/search-input';
 import { CountryList } from '../../components/country-list/country-list';
 import { CountryService } from '../../services/country';
-import { Country, RESTCountry } from '../../interfaces/rest-countries.interface';
+import { CountryFinal } from '../../interfaces/country.interface';
 
 @Component({
   selector: 'app-by-capital-page',
@@ -16,7 +16,7 @@ export class ByCapitalPage {
 
   isLoading = signal(false)
   isError = signal<string|null>(null)
-  countries = signal<Country[]>([]);
+  countries = signal<CountryFinal[]>([]);
 
   onSearch(query: string) {
     if( this.isLoading() ) return
@@ -28,9 +28,7 @@ export class ByCapitalPage {
     .subscribe({
       next: (resp) => {
         this.isLoading.set(false);
-        console.log(resp.data.objects);
-
-        this.countries.set(resp.data.objects);
+        this.countries.set(resp);
 
       },
       error: (error) => {

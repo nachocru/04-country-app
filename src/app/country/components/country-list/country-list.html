@@ -13,27 +13,29 @@
 
     </thead>
     <tbody>
-      @for (country of countries(); track country.names; let index = $index) {
+      @for (country of countries(); track country.code; let index = $index) {
       <tr>
         <td> {{ index + 1}}
 
         </td>
         <td>
-          {{ country.flag.emoji}}
+          {{ country.flag}}
         </td>
         <td>
-          <img [src]="country.flag.url_svg" [alt]="country.names.common"
+          <img [src]="country.flagSvg" [alt]="country.name"
             class="w-10" />
 
         </td>
         <td>
-          {{ country.names.common }}
+          {{ country.name }}
         </td>
         <td>
-          {{ country.capitals[0].name }}
+          {{ country.capital }}
         </td>
         <td>
-          {{ country.population }}
+          <span class="badge badge-secondary">
+            {{ country.population  | number }}
+          </span>
         </td>
         <td>
           <a class="link-primary cursor-pointer">Más información</a>

@@ -1,4 +1,4 @@
-export interface Country {
+export interface CountryFinal {
   code: string;
   flag: string;
   flagSvg: string;

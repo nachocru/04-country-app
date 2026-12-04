@@ -13,7 +13,34 @@
 
     </thead>
     <tbody>
-      <tr></tr>
+      @for (country of countries(); track country.names; let index = $index) {
+      <tr>
+        <td> {{ index + 1}}
+
+        </td>
+        <td>
+          {{ country.flag.emoji}}
+        </td>
+        <td>
+          <img [src]="country.flag.url_svg" [alt]="country.names.common"
+            class="w-10" />
+
+        </td>
+        <td>
+          {{ country.names.common }}
+        </td>
+        <td>
+          {{ country.capitals[0].name }}
+        </td>
+        <td>
+          {{ country.population }}
+        </td>
+        <td>
+          <a class="link-primary cursor-pointer">Más información</a>
+        </td>
+      </tr>
+      }
+
 
     </tbody>
 

@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
+import { RESTCountry } from '../interfaces/rest-countries.interface';
 
 const API_URL = 'https://api.restcountries.com/countries/v5'
 
@@ -17,8 +18,8 @@ export class CountryService {
       'Authorization': `Bearer ${this.apiKey}`
     });
 
-    return this.http.get(
-      `${API_URL}/capitals/${query}`,
+    return this.http.get<RESTCountry>(
+      `${API_URL}/capitals?q=${query}`,
       { headers }
     );
   }

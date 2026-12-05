@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { RESTCountry } from '../interfaces/rest-countries.interface';
-import { map, Observable, catchError, throwError } from 'rxjs';
+import { map, Observable, catchError, throwError, delay } from 'rxjs';
 import type { CountryFinal } from '../interfaces/country.interface';
 import { CountryMapper } from '../mappers/country.mapper';
 
@@ -70,6 +70,41 @@ export class CountryService {
         console.log(CountryMapper.mapRestCountryArrayToCountryArray(countries))
         return CountryMapper.mapRestCountryArrayToCountryArray(countries);
       }),
+      delay(2000),
+      catchError(error => {
+        console.error('Error fetching countries:', error);
+
+        return throwError(() => error);
+      })
+    );
+  }
+
+  searchCountryByAlphaCode(query: string) {
+    query = query.toLowerCase().trim();
+
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${this.apiKey}`
+    });
+
+    return this.http.get<RESTCountry>(
+      `${API_URL}/codes.ccn3/${encodeURIComponent(query)}`,
+      { headers }
+    ).pipe(
+      map(restCountries => {
+
+        const countries = restCountries.data.objects;
+        console.log(countries)
+
+        // Comprobamos si hay resultados
+        if (countries.length === 0) {
+          throw new Error(`No se encontraron países con: ${query}`);
+        }
+
+        // Transformamos los resultados
+        console.log(CountryMapper.mapRestCountryArrayToCountryArray(countries))
+        return CountryMapper.mapRestCountryArrayToCountryArray(countries);
+      }),
+      map(countries => countries.at(0)),
       catchError(error => {
         console.error('Error fetching countries:', error);
 

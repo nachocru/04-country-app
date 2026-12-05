@@ -5,8 +5,9 @@ import { Capital } from '../interfaces/rest-countries.interface';
 export class CountryMapper {
 
   static mapRestCountryToCountry( restCountry: Country): CountryFinal {
+    console.log('LLEGA AQUI??')
     return {
-      capital: restCountry.capitals[0].name,
+      capital: restCountry.capitals?.[0]?.name ?? 'No capital',
       code: restCountry.codes.ccn3,
       flag: restCountry.flag.emoji,
       flagSvg: restCountry.flag.url_svg,
@@ -16,6 +17,7 @@ export class CountryMapper {
   }
 
   static mapRestCountryArrayToCountryArray( restCountries: Country[] ): CountryFinal[] {
+
     return restCountries.map(this.mapRestCountryToCountry)
   }
 }

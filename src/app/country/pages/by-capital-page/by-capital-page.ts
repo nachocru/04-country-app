@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, resource, signal } from '@angular/core';
 import { SearchInput } from '../../components/search-input/search-input';
 import { CountryList } from '../../components/country-list/country-list';
 import { CountryService } from '../../services/country';
 import { CountryFinal } from '../../interfaces/country.interface';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-by-capital-page',
@@ -13,42 +14,49 @@ import { CountryFinal } from '../../interfaces/country.interface';
 export class ByCapitalPage {
 
   countryService = inject(CountryService);
+  query = signal('')
 
-  isLoading = signal(false)
-  isError = signal<string|null>(null)
-  countries = signal<CountryFinal[]>([]);
+  countryResources = resource({
+    params: () => ({ query: this.query() }),
+    loader: async ({ params }) => {
+      if (!params.query) return []
+      return await firstValueFrom(
+        this.countryService.searchByCapital(params.query)
+      )
+    }
+  })
 
-  onSearch(query: string) {
-    if( this.isLoading() ) return
+  // countryResource = rxResource({
+  //   params: this.query,
+  //   stream: ({ params }) => {
+  //     if (!params) return of([])
+  //     return this.countryService.searchByCapital(params)
+  //   }
+  // })
 
-    this.isLoading.set(true)
-    this.isError.set(null)
+  // isLoading = signal(false)
+  // isError = signal<string|null>(null)
+  // countries = signal<CountryFinal[]>([]);
 
-    this.countryService.searchByCapital(query)
-    .subscribe({
-      next: (resp) => {
-        this.isLoading.set(false);
-        this.countries.set(resp);
+  // onSearch(query: string) {
+  //   if( this.isLoading() ) return
 
-      },
-      error: (error) => {
-        this.isLoading.set(false);
-        this.countries.set([]);
-        this.isError.set(error);
-      }
-    });
+  //   this.isLoading.set(true)
+  //   this.isError.set(null)
 
+  //   this.countryService.searchByCapital(query)
+  //   .subscribe({
+  //     next: (resp) => {
+  //       this.isLoading.set(false);
+  //       this.countries.set(resp);
 
-    // this.countryService.searchByCapital(query)
-    // .subscribe( (countries) => {
-    //   this.isLoading.set(false)
+  //     },
+  //     error: (error) => {
+  //       this.isLoading.set(false);
+  //       this.countries.set([]);
+  //       this.isError.set(error);
+  //     }
+  //   });
 
-    //   console.log('ESTO ES LO QUE ME LLEGA')
-    //   console.log(countries)
-    //   // this.countries.set(countries)
-    //   this.countries.set(resp.data.objects);
-
-    //   console.log(this.countries);
-    // })
-  }
+  // }
 }

@@ -1,11 +1,11 @@
 <!-- Country-search-input -->
-<country-search-input placeholder="Buscar por capital" (value)="onSearch($event)"></country-search-input>
+<country-search-input placeholder="Buscar por capital" (value)="query.set($event)"></country-search-input>
 
 <!-- Country-list -->
 
-@if (isError()) {
- <h3>{{ isError() }}</h3>
-} @else {
-  <country-list [countries]="countries()"></country-list>
+@if (countryResources.error()) {
+ <h3>{{ countryResources.error() }}</h3>
+} @if( countryResources.hasValue() ) {
+  <country-list [countries]="countryResources.value()!"></country-list>
 }
 

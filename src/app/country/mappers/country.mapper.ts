@@ -13,6 +13,8 @@ export class CountryMapper {
       flagSvg: restCountry.flag.url_svg,
       name: restCountry.names.translations['spa'].common ?? 'No Spanish name',
       population: restCountry.population,
+      region: restCountry.region,
+      subregion: restCountry.subregion,
     };
   }
 

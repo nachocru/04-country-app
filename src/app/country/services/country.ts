@@ -1,7 +1,8 @@
+import { Country } from './../interfaces/rest-countries.interface';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { RESTCountry } from '../interfaces/rest-countries.interface';
-import { map, Observable, catchError, throwError, delay } from 'rxjs';
+import { map, Observable, catchError, throwError, delay, of, tap } from 'rxjs';
 import type { CountryFinal } from '../interfaces/country.interface';
 import { CountryMapper } from '../mappers/country.mapper';
 
@@ -13,9 +14,15 @@ export class CountryService {
 
   private http = inject(HttpClient);
   private apiKey = 'rc_live_20fa4860cc3048908152ebe327be0e44';
+  private queryCacheCapital = new Map<string, CountryFinal[]>();
+
 
   searchByCapital(query: string): Observable<CountryFinal[]> {
     query = query.toLowerCase().trim();
+
+    if ( this.queryCacheCapital.has(query) ){
+      return of( this.queryCacheCapital.get(query) ?? []);
+    }
 
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${this.apiKey}`
@@ -37,6 +44,7 @@ export class CountryService {
         // Transformamos los resultados
         return CountryMapper.mapRestCountryArrayToCountryArray(countries);
       }),
+      tap( countries => this.queryCacheCapital.set(query, countries)),
       catchError(error => {
         console.error('Error fetching countries:', error);
 

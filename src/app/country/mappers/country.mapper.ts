@@ -5,7 +5,6 @@ import { Capital } from '../interfaces/rest-countries.interface';
 export class CountryMapper {
 
   static mapRestCountryToCountry( restCountry: Country): CountryFinal {
-    console.log('LLEGA AQUI??')
     return {
       capital: restCountry.capitals?.[0]?.name ?? 'No capital',
       code: restCountry.codes.ccn3,

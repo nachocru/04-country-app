@@ -15,6 +15,7 @@ export class CountryService {
   private http = inject(HttpClient);
   private apiKey = 'rc_live_20fa4860cc3048908152ebe327be0e44';
   private queryCacheCapital = new Map<string, CountryFinal[]>();
+  private queryCacheCountry = new Map<string, CountryFinal[]>();
 
 
   searchByCapital(query: string): Observable<CountryFinal[]> {
@@ -56,6 +57,10 @@ export class CountryService {
   searchByCountry(query: string): Observable<CountryFinal[]> {
     query = query.toLowerCase().trim();
 
+    if ( this.queryCacheCountry.has(query) ){
+      return of( this.queryCacheCountry.get(query) ?? []);
+    }
+
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${this.apiKey}`
     });
@@ -79,6 +84,7 @@ export class CountryService {
         return CountryMapper.mapRestCountryArrayToCountryArray(countries);
       }),
       delay(2000),
+      tap( countries => this.queryCacheCountry.set(query, countries)),
       catchError(error => {
         console.error('Error fetching countries:', error);
 

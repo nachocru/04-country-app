@@ -5,7 +5,7 @@ import { CountryService } from '../../services/country';
 import { CountryFinal } from '../../interfaces/country.interface';
 import { firstValueFrom, of } from 'rxjs';
 import { rxResource } from '@angular/core/rxjs-interop'
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-by-capital-page',
@@ -19,6 +19,8 @@ export class ByCapitalPage {
 
 
   activatedRoute = inject(ActivatedRoute);
+  router = inject(Router);
+
   queryParam = this.activatedRoute.snapshot.queryParamMap.get('query') ?? '';
 
   query = linkedSignal(() => this.queryParam);
@@ -27,6 +29,10 @@ export class ByCapitalPage {
     params: this.query,
     stream: ({ params }) => {
       if (!params) return of([])
+
+      this.router.navigate(['/country/by-capital'], {
+        queryParams: { query: params },
+      });
       return this.countryService.searchByCapital(params)
     }
   })
